@@ -1,26 +1,40 @@
 package pages;
 
+import com.opencsv.CSVReader;
+import org.jfree.chart.ChartFactory;
+import org.jfree.chart.ChartPanel;
+import org.jfree.chart.ChartUtils;
+import org.jfree.chart.JFreeChart;
+import org.jfree.chart.plot.PlotOrientation;
+import org.jfree.data.category.DefaultCategoryDataset;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.testng.Assert;
 
+import javax.swing.*;
+import java.io.*;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import static constants.FlightTicketPageConstants.*;
 import static constants.FlightTicketPageConstants.POPULAR_FLIGHT_TICKET_DESTINATION;
 
-public class FlightSearch extends BasicActions{
+public class FlightSearch extends BasicActions {
 
-    public void userSelectsRoundTripFlightOption(){
+    List<Map<String, String>> flightData = new ArrayList<>();
+
+
+    public void userSelectsRoundTripFlightOption() {
         assertVisible(FLIGHT_TICKET_ROUND_TRIP_OPTION, "Flight ticket round trip option not found.");
         clickElement(FLIGHT_TICKET_ROUND_TRIP_OPTION);
         logger().info("Round trip flight option selected.");
     }
 
-    public void userEntersCityAs(String departure, String inputArea){
+    public void userEntersCityAs(String departure, String inputArea) {
         boolean isDeparture = departure.equals("departure");
 
         By selectorInput = departure.equals("departure")
@@ -35,7 +49,7 @@ public class FlightSearch extends BasicActions{
                     ? POPULAR_FLIGHT_TICKET_ORIGIN(i)
                     : POPULAR_FLIGHT_TICKET_DESTINATION(i);
 
-            if (getText(currentCitySelector).equals(inputArea)){
+            if (getText(currentCitySelector).equals(inputArea)) {
                 clickElement(currentCitySelector);
                 break;
             }
@@ -62,13 +76,13 @@ public class FlightSearch extends BasicActions{
         }
     }
 
-    public void userClicksSearchFlightsButton(){
+    public void userClicksSearchFlightsButton() {
         assertVisible(FLIGHT_TICKET_SEARCH_BTN, "Flight ticket search button not found.");
         clickElement(FLIGHT_TICKET_SEARCH_BTN);
         logger().info("User clicked search flights button.");
     }
 
-    public void userAppliesDepartureTimeFilterFromTo(String filterStart, String filterEnd){
+    public void userAppliesDepartureTimeFilterFromTo(String filterStart, String filterEnd) {
         assertVisible(TIME_SLIDER_AREA, "Time slider area not found.");
         clickElement(TIME_SLIDER_AREA);
         slideToHour(Integer.parseInt(filterStart.split(" ")[0]), DEPARTURE_TIME_SLIDER);
@@ -76,7 +90,7 @@ public class FlightSearch extends BasicActions{
         slideToHour(Integer.parseInt(filterEnd.split(" ")[0]), RETURN_TIME_SLIDER);
     }
 
-    public void allDisplayedFlightsShouldHaveDepartureTimesBetweenAnd(String filterStart, String filterEnd){
+    public void allDisplayedFlightsShouldHaveDepartureTimesBetweenAnd(String filterStart, String filterEnd) {
         assertVisible(FLIGHT_DETAIL_DEPARTURE_HOUR_LST, "Flight ticket departure hour not found.");
 
         List<WebElement> departureTimeElements = findElements(
@@ -146,7 +160,6 @@ public class FlightSearch extends BasicActions{
     }
 
 
-
     /**
      * Saatin istenen saatten geç olup olmadığını kontrol eder (dönüş için)
      */
@@ -171,37 +184,38 @@ public class FlightSearch extends BasicActions{
         }
     }
 
-    public void searchResultsShouldMatchTheSelectedRouteTo(String departure, String destination){
+    public void searchResultsShouldMatchTheSelectedRouteTo(String departure, String destination) {
         logger().info("Search results should match the selected route to '%s'".formatted(destination));
         logger().info("Departure: %s".formatted(departure));
     }
 
-    public void iSelectFromAirlineFilter(String airline){
+    public void iSelectFromAirlineFilter(String airline) {
         timeUnitMilliSeconds(2000);
         assertVisible(AIRLINE_FILTER, "Airline filter not found");
         clickElement(AIRLINE_FILTER);
         waitForLottieAnimationToBeInvisible(LOTIE_ANIMATION);
-        assertVisible(AIRLINE_THY_FILTER,"Turkish Airlines can not be visible");
+        assertVisible(AIRLINE_THY_FILTER, "Turkish Airlines can not be visible");
         clickElement(AIRLINE_THY_FILTER);
         logger().info("I select '%s' from airline filter.".formatted(airline));
     }
 
-    public void onlyFlightsShouldBeDisplayed(String airline){
+    public void onlyFlightsShouldBeDisplayed(String airline) {
         String airlineControl = "";
-        if (airline.equals("Turkish Airlines")){
+        if (airline.equals("Turkish Airlines")) {
             airlineControl = "Türk Hava Yolları";
         }
         waitForLottieAnimationToBeInvisible(LOTIE_ANIMATION);
         assertVisible(MARKETING_AIRLINES, "Airline filter not found");
         boolean airlinesControl = findElements(MARKETING_AIRLINES)
                 .stream()
-                        .map(WebElement::getText)
-                                .allMatch(airlineControl::equals);
+                .map(WebElement::getText)
+                .allMatch(airlineControl::equals);
 
         Assert.assertTrue(airlinesControl, "Airline filter");
         logger().info("Only flights with '%s' airline should be displayed.".formatted(airline));
     }
-    public void theFlightPricesShouldBeSortedInAscendingOrder(){
+
+    public void theFlightPricesShouldBeSortedInAscendingOrder() {
         List<Double> prices = extractAllPrices();
         Assert.assertTrue(checkAscendingOrder(prices), "Airline filter ascending order failed");
         logger().info("The flight prices should be sorted in ascending order.");
@@ -266,7 +280,7 @@ public class FlightSearch extends BasicActions{
         logger().info("\n=== SONUÇ ===");
         if (isAscending) {
             logger().info("✅ Fiyatlar ASCENDING sırada!");
-            Assert.assertTrue(true,"Fiyatlar ascending sırada");
+            Assert.assertTrue(true, "Fiyatlar ascending sırada");
         } else {
             logger().info("❌ Fiyatlar ASCENDING sırada DEĞİL!");
             logger().info("Hatalar:");
@@ -275,5 +289,92 @@ public class FlightSearch extends BasicActions{
         }
 
         return isAscending;
+    }
+
+    public void searchFlights(String origin, String destination, String date) {
+        userEntersCityAs("departure", origin);
+        userEntersCityAs("origin", destination);
+        userSelectsDateAs("departure", date);
+        assertVisible(FLIGHT_LIST_OTELS_CHECKBOX, "Flight list otel checkbox not found.");
+        clickElement(FLIGHT_LIST_OTELS_CHECKBOX);
+        userClicksSearchFlightsButton();
+        logger().info("Search flights for '%s' to '%s' on '%s'".formatted(origin, destination, date));
+    }
+
+    public void iExtractFlightResultsAndSaveThemToCSV() {
+        List<WebElement> flights = findElements(By.cssSelector(".flight-item .flight-summary"));
+
+        for (WebElement flight : flights) {
+            Map<String, String> row = new HashMap<>();
+            row.put("departure", flight.findElement(FLIGHT_DETAIL_DEPARTURE_HOUR_LST).getText());
+            row.put("arrival", flight.findElement(FLIGHT_DETAIL_RETURN_HOUR_LST).getText());
+            row.put("airline", flight.findElement(By.cssSelector(".summary-marketing-airlines")).getText());
+            row.put("price", flight.findElement(By.cssSelector(".money-int")).getText());
+            row.put("connection", flight.findElement(By.cssSelector(".summary-transit")).getText());
+            row.put("duration", flight.findElement(By.cssSelector("[data-testid='departureFlightTime']")).getText());
+            flightData.add(row);
+        }
+
+
+        try (PrintWriter writer = new PrintWriter(new FileWriter("flights.csv"))) {
+            writer.println("Departure,Arrival,Airline,Price,Connection,Duration");
+            for (Map<String, String> row : flightData) {
+                writer.printf("%s,%s,%s,%s,%s,%s%n",
+                        row.get("departure"),
+                        row.get("arrival"),
+                        row.get("airline"),
+                        row.get("price"),
+                        row.get("connection"),
+                        row.get("duration"));
+            }
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public void iAnalyzeTheResultsByAirlineAndVisualizePrices() throws IOException {
+        String csvFile = "flights.csv";
+        Map<String, List<Double>> airlinePrices = new HashMap<>();
+
+        try (CSVReader reader = new CSVReader(new FileReader(csvFile))) {
+            String[] line;
+            reader.readNext(); // header'ı atla
+
+            while ((line = reader.readNext()) != null) {
+                String airline = line[2];
+                double price = Double.parseDouble(line[3].replace(".", "").replace(",", "."));
+
+                airlinePrices.computeIfAbsent(airline, k -> new ArrayList<>()).add(price);
+            }
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+
+        for (String airline : airlinePrices.keySet()) {
+            List<Double> prices = airlinePrices.get(airline);
+
+            double min = prices.stream().mapToDouble(p -> p).min().orElse(0);
+            double max = prices.stream().mapToDouble(p -> p).max().orElse(0);
+            double avg = prices.stream().mapToDouble(p -> p).average().orElse(0);
+
+            System.out.printf("Airline: %s | Min: %.0f | Max: %.0f | Avg: %.0f%n",
+                    airline, min, max, avg);
+        }
+        DefaultCategoryDataset dataset = new DefaultCategoryDataset();
+        for (String airline : airlinePrices.keySet()) {
+            double avg = airlinePrices.get(airline).stream().mapToDouble(p -> p).average().orElse(0);
+            dataset.addValue(avg, "Average Price", airline);
+        }
+
+        JFreeChart barChart = ChartFactory.createBarChart(
+                "Average Flight Prices by Airline",
+                "Airline",
+                "Price (TRY)",
+                dataset,
+                PlotOrientation.VERTICAL,
+                true, true, false);
+
+        ChartUtils.saveChartAsPNG(new File("flight_prices.png"), barChart, 800, 600);
+
     }
 }

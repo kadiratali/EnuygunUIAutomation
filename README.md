@@ -35,20 +35,32 @@ After running your tests, you can generate and view a detailed test report using
  allure open target/r
 ```
 
-## LOAD TEST JMETER
-    Running the JMeter Test
-The performance test scenario is located at src/test/resources/SearchJmeter/n11Search.jmx within the project. To run this test from the command line (in non-GUI mode), use the following command:
+# Flight Analysis Automation
 
-```
- jmeter -n -t src/test/resources/SearchJmeter/n11Search.jmx -l test-results.jtl
-```
--n: Runs JMeter in non-GUI mode.
+Bu proje **Java + Selenium + Cucumber** kullanılarak geliştirilmiştir.  
+Amaç, uçuş fiyatlarının analiz edilmesi ve sonuçların **grafik** ile görselleştirilmesidir.
 
--t: Specifies the path to the .jmx test file.
+---
 
--l: Specifies the name of the .jtl (JMeter Test Log) file where the results will be saved.
+## 🚀 Nasıl Çalışır?
+1. `FlightAnalysis.feature` dosyası çalıştırılır.
+2. Senaryo başarıyla tamamlandıktan sonra aşağıdaki çıktılar oluşturulur:
+    - **`flight_prices.png`** → Uçuş fiyatlarını gösteren heatmap grafiği
+    - **`flights.csv`** → Uçuş bilgilerini içeren CSV dosyası
 
-This command will execute the test scenario and save the results to a file named test-results.jtl. You can then use this log file to generate detailed reports.
+---
+
+## 📊 Heatmap Çıktısı
+`flight_prices.png` dosyası aşağıdaki gibi bir görselleştirme sağlar:
+
+![img.png](img.png)
+
+---
+
+## 📂 Çıktı Dosyaları
+- `flight_prices.png` → Fiyat dağılım grafiği
+- `flights.csv` → Uçuş detaylarının listesi
+
 
     
 

@@ -7,6 +7,8 @@ import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import pages.FlightSearch;
 
+import java.io.IOException;
+
 public class FlightSearchStepDefinitions {
     FlightSearch flightSearchPage = new FlightSearch();
 
@@ -59,5 +61,20 @@ public class FlightSearchStepDefinitions {
     @And("the flight prices should be sorted in ascending order")
     public void theFlightPricesShouldBeSortedInAscendingOrder() {
         flightSearchPage.theFlightPricesShouldBeSortedInAscendingOrder();
+    }
+
+    @When("I search for flights from {string} to {string} on {string}")
+    public void searchFlights(String origin, String destination, String date) {
+        flightSearchPage.searchFlights(origin, destination, date);
+    }
+
+    @Then("I extract flight results and save them to CSV")
+    public void iExtractFlightResultsAndSaveThemToCSV() {
+        flightSearchPage.iExtractFlightResultsAndSaveThemToCSV();
+    }
+
+    @And("I analyze the results by airline and visualize prices")
+    public void iAnalyzeTheResultsByAirlineAndVisualizePrices() throws IOException {
+        flightSearchPage.iAnalyzeTheResultsByAirlineAndVisualizePrices();
     }
 }

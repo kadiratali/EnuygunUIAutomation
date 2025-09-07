@@ -34,5 +34,6 @@ public class FlightTicketPageConstants {
     public static final By FLIGHT_DETAIL_PRICE_AREA_LST = By.cssSelector(".money-int");
     public static final By FLIGHT_DETAIL_DEPARTURE_HOUR_LST = By.cssSelector("[data-testid='departureTime']");
     public static final By FLIGHT_DETAIL_RETURN_HOUR_LST = By.cssSelector("[data-testid='arrivalTime']");
+    public static final By FLIGHT_LIST_OTELS_CHECKBOX = By.cssSelector("[aria-describedby=\"Bu tarihler için otelleri de listele\"] [data-testid='flight-oneWayCheckbox-span']");
 
 }

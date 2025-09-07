@@ -505,4 +505,5 @@ public abstract class BasicActions {
             Assert.fail("Lottie animasyonu görünmez olmadı", e);
         }
     }
+
 }

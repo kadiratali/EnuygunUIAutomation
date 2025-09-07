@@ -1,0 +1,5 @@
+Browser: ChromeDriver
+Current URL: https://www.enuygun.com/otel/arama/kibris-45/?checkInDate=20.09.2025&checkOutDate=22.09.2025&ref=homepage-ft-default&roomDetail=1&country=CY&p=search
+Page Title: Kıbrıs Otelleri İçin Arama Sonuçları | ENUYGUN
+Window Size: (1470, 875)
+Timestamp: 2025-09-07T18:53:13.374324

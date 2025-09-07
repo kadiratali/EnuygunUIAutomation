@@ -1,0 +1,57 @@
+Departure,Arrival,Airline,Price,Connection,Duration
+01:00,02:30,AJet,4.337,Direkt Uçuş,1sa 30dk
+20:35,22:05,AJet,4.337,Direkt Uçuş,1sa 30dk
+23:15,00:45,AJet,4.337,Direkt Uçuş,1sa 30dk
+06:45,08:15,AJet,4.588,Direkt Uçuş,1sa 30dk
+12:15,13:45,AJet,4.588,Direkt Uçuş,1sa 30dk
+18:45,20:15,AJet,4.588,Direkt Uçuş,1sa 30dk
+19:35,19:25,AJet,4.948,1 Aktarma,23sa 50dk
+15:45,17:15,AJet,5.037,Direkt Uçuş,1sa 30dk
+18:35,20:05,Pegasus,5.263,Direkt Uçuş,1sa 30dk
+23:20,08:40,AJet,5.277,1 Aktarma,9sa 20dk
+23:20,10:00,AJet,5.277,1 Aktarma,10sa 40dk
+20:55,22:25,Pegasus,5.296,Direkt Uçuş,1sa 30dk
+23:55,01:25,Pegasus,5.329,Direkt Uçuş,1sa 30dk
+11:45,20:25,AJet,5.477,1 Aktarma,8sa 40dk
+11:45,08:40,AJet,5.477,1 Aktarma,20sa 55dk
+01:00,12:15,AJet,5.528,1 Aktarma,11sa 15dk
+23:20,16:40,AJet,5.528,1 Aktarma,17sa 20dk
+01:00,19:25,AJet,5.528,1 Aktarma,18sa 25dk
+10:45,12:15,AJet,5.567,Direkt Uçuş,1sa 30dk
+15:15,16:45,Pegasus,5.572,Direkt Uçuş,1sa 30dk
+01:10,02:45,Türk Hava Yolları,5.595,Direkt Uçuş,1sa 35dk
+05:25,12:15,AJet,5.828,1 Aktarma,6sa 50dk
+05:25,19:25,AJet,5.828,1 Aktarma,14sa
+15:55,20:25,AJet,5.877,1 Aktarma,4sa 30dk
+10:00,20:25,AJet,5.877,1 Aktarma,10sa 25dk
+07:55,20:25,AJet,5.877,1 Aktarma,12sa 30dk
+15:55,08:40,AJet,5.877,1 Aktarma,16sa 45dk
+15:55,10:00,AJet,5.877,1 Aktarma,18sa 5dk
+10:00,08:40,AJet,5.877,1 Aktarma,22sa 40dk
+07:55,08:40,AJet,5.877,1 Aktarma,1g 45dk
+14:15,15:45,Pegasus,5.953,Direkt Uçuş,1sa 30dk
+00:45,08:40,AJet,5.977,1 Aktarma,7sa 55dk
+13:00,14:30,Pegasus,6.076,Direkt Uçuş,1sa 30dk
+19:35,12:15,AJet,6.129,1 Aktarma,16sa 40dk
+19:10,08:40,AJet,6.373,1 Aktarma,13sa 30dk
+19:10,10:00,AJet,6.373,1 Aktarma,14sa 50dk
+19:10,16:40,AJet,6.624,1 Aktarma,21sa 30dk
+15:45,12:15,AJet,6.725,1 Aktarma,20sa 30dk
+06:00,07:30,Pegasus,6.771,Direkt Uçuş,1sa 30dk
+08:00,09:30,Pegasus,6.787,Direkt Uçuş,1sa 30dk
+06:45,08:25,Türk Hava Yolları,7.008,Direkt Uçuş,1sa 40dk
+16:20,18:00,Türk Hava Yolları,7.008,Direkt Uçuş,1sa 40dk
+00:45,10:00,AJet,7.173,1 Aktarma,9sa 15dk
+21:55,23:30,Türk Hava Yolları,7.788,Direkt Uçuş,1sa 35dk
+06:25,13:00,Türk Hava Yolları,8.178,1 Aktarma,6sa 35dk
+00:45,16:40,AJet,8.293,1 Aktarma,15sa 55dk
+11:45,16:40,AJet,8.493,1 Aktarma,4sa 55dk
+08:30,15:20,Pegasus,8.779,1 Aktarma,6sa 50dk
+10:00,16:40,AJet,8.893,1 Aktarma,6sa 40dk
+07:55,16:40,AJet,8.893,1 Aktarma,8sa 45dk
+10:05,11:45,Türk Hava Yolları,9.318,Direkt Uçuş,1sa 40dk
+13:15,14:55,Türk Hava Yolları,9.318,Direkt Uçuş,1sa 40dk
+14:25,16:05,Türk Hava Yolları,9.318,Direkt Uçuş,1sa 40dk
+18:25,20:05,Türk Hava Yolları,9.318,Direkt Uçuş,1sa 40dk
+08:30,21:05,Pegasus,10.247,1 Aktarma,12sa 35dk
+21:20,08:25,Pegasus,13.742,1 Aktarma,11sa 5dk
